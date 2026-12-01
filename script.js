@@ -9,7 +9,17 @@ const sendButton = document.getElementById("sendButton");
 
 const apiKeyInput = document.getElementById("apiKey");
 const connectButton = document.getElementById("saveApiKey");
+const clearChatButton = document.getElementById("clearChat");
 
+clearChatButton.addEventListener("click", function() {
+  conversation.length = 0;
+  chatMessages.innerHTML = `
+    <div class="message assistant">
+      <div class="avatar">V</div>
+      <div class="bubble">Hey! I'm VEXO. What would you like to talk about?</div>
+    </div>
+  `;
+});
 function addMessage(text, sender) {
   const message = document.createElement("div");
   message.className = `message ${sender}`;
