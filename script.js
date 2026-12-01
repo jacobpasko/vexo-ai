@@ -37,7 +37,7 @@ function addMessage(text, sender) {
 
 function saveChats() {
   localStorage.setItem("vexoChats", JSON.stringify(savedChats));
-}
+
 
 function renderHistory() {
   chatHistory.innerHTML = "";
