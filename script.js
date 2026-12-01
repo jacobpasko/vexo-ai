@@ -47,7 +47,6 @@ chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const message = userInput.value.trim();
-
   if (!message) return;
 
   if (!geminiKey) {
@@ -67,7 +66,7 @@ chatForm.addEventListener("submit", async function(event) {
 
   try {
     const response = await fetch(
-   "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
       {
         method: "POST",
         headers: {
@@ -88,9 +87,7 @@ chatForm.addEventListener("submit", async function(event) {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        data.error?.message || "Gemini could not process your request."
-      );
+      throw new Error(data.error?.message || "Gemini request failed.");
     }
 
     const answer = data.candidates?.[0]?.content?.parts
