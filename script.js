@@ -1,5 +1,5 @@
 
-let geminiKey = localStorage.getItem("vexoGeminiKey") || "";
+
 let conversation = [];
 let savedChats = JSON.parse(localStorage.getItem("vexoChats") || "[]");
 let currentChatId = null;
@@ -9,8 +9,8 @@ const userInput = document.getElementById("userInput");
 const chatMessages = document.getElementById("chatMessages");
 const sendButton = document.getElementById("sendButton");
 
-const apiKeyInput = document.getElementById("apiKey");
-const connectButton = document.getElementById("saveApiKey");
+
+
 const clearChatButton = document.getElementById("clearChat");
 const newChatButton = document.getElementById("newChatButton");
 const chatHistory = document.getElementById("chatHistory");
@@ -179,9 +179,6 @@ chatForm.addEventListener("submit", async function(event) {
   sendButton.textContent = "Send";
 });
 
-if (geminiKey) {
-  apiKeyInput.style.display = "none";
-  connectButton.style.display = "none";
-}
+
 
 renderHistory();
