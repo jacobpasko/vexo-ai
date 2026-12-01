@@ -120,10 +120,7 @@ chatForm.addEventListener("submit", async function(event) {
   const message = userInput.value.trim();
   if (!message) return;
 
-if (!geminiKey) {
-  addMessage("Please connect your Gemini API key first.", "assistant");
-  return;
-}
+
 
   addMessage(message, "user");
 
