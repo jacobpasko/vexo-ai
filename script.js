@@ -138,23 +138,17 @@ if (!geminiKey) {
 
   try {
     const response = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-goog-api-key": geminiKey
-        },
-        body: JSON.stringify({
-          system_instruction: {
-            parts: [{
-              text: "You are VEXO, a helpful, intelligent, friendly AI assistant. Your slogan is Your AI. Your World."
-            }]
-          },
-          contents: conversation
-        })
-      }
-    );
+  "https://vexo-ai-backend.jacobpasko2200.workers.dev/",
+  {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      contents: conversation
+    })
+  }
+);
 
     const data = await response.json();
 
