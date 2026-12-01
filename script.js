@@ -1,3 +1,4 @@
+
 let geminiKey = localStorage.getItem("vexoGeminiKey") || "";
 let conversation = [];
 let savedChats = JSON.parse(localStorage.getItem("vexoChats") || "[]");
@@ -36,7 +37,7 @@ function addMessage(text, sender) {
 
 function saveChats() {
   localStorage.setItem("vexoChats", JSON.stringify(savedChats));
-
+}
 
 function renderHistory() {
   chatHistory.innerHTML = "";
@@ -51,7 +52,6 @@ function renderHistory() {
     item.type = "button";
     item.className = "history-item";
     item.textContent = chat.title;
-
     item.addEventListener("click", () => loadChat(chat.id));
     chatHistory.appendChild(item);
   });
@@ -75,10 +75,6 @@ function saveCurrentChat() {
   if (chat) {
     chat.messages = [...conversation];
     saveChats();
-    if (geminiKey) {
-  apiKeyInput.style.display = "none";
-  connectButton.style.display = "none";
-}
     renderHistory();
   }
 }
@@ -125,6 +121,9 @@ connectButton.addEventListener("click", function() {
   geminiKey = key;
   localStorage.setItem("vexoGeminiKey", key);
   apiKeyInput.value = "";
+
+  apiKeyInput.style.display = "none";
+  connectButton.style.display = "none";
 
   addMessage("VEXO is connected! Ask me anything.", "assistant");
 });
@@ -206,9 +205,9 @@ chatForm.addEventListener("submit", async function(event) {
   sendButton.textContent = "Send";
 });
 
-renderHistory();
-
 if (geminiKey) {
   apiKeyInput.style.display = "none";
   connectButton.style.display = "none";
 }
+
+renderHistory();
