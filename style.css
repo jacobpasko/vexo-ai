@@ -11,7 +11,60 @@ body {
 }
 
 .app {
+  display: flex;
   min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: #101827;
+  border-right: 1px solid #263044;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.sidebar-logo span,
+.logo span {
+  color: #6c8cff;
+}
+
+#newChatButton {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.sidebar h3 {
+  color: #9ba8c5;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chat-history {
+  flex: 1;
+  color: #8996af;
+  font-size: 13px;
+}
+
+.sidebar-footer {
+  color: #77839d;
+  font-size: 10px;
+  letter-spacing: 1px;
+  padding-top: 20px;
+}
+
+.main-area {
+  flex: 1;
+  min-width: 0;
 }
 
 .header {
@@ -28,10 +81,6 @@ body {
   font-size: 30px;
   font-weight: 800;
   letter-spacing: 2px;
-}
-
-.logo span {
-  color: #6c8cff;
 }
 
 .tagline {
@@ -168,13 +217,19 @@ button:disabled {
   margin-top: 20px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
+  .sidebar {
+    width: 170px;
+    min-width: 170px;
+    padding: 15px 10px;
+  }
+
   .header {
     padding: 0 15px;
   }
 
   .tagline {
-    font-size: 9px;
+    display: none;
   }
 
   .chat-container {
