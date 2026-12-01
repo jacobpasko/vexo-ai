@@ -19,6 +19,7 @@ function addMessage(text, sender) {
   const message = document.createElement("div");
   message.className = `message ${sender}`;
 
+
   if (sender === "assistant") {
     const avatar = document.createElement("div");
     avatar.className = "avatar";
