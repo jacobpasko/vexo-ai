@@ -120,6 +120,7 @@ connectButton.addEventListener("click", function() {
   }
 
   geminiKey = key;
+  localStorage.setItem("vexoGeminiKey", key);
   apiKeyInput.value = "";
 
   addMessage("VEXO is connected! Ask me anything.", "assistant");
