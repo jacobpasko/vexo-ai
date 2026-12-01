@@ -147,7 +147,12 @@ if (conversation.length === 0) {
       role: "model",
       parts: [{ text: answer }]
     });
+savedChats.push({
+  title: conversation[0].parts[0].text.slice(0, 28),
+  messages: [...conversation]
+});
 
+localStorage.setItem("vexoChats", JSON.stringify(savedChats));
     addMessage(answer, "assistant");
 
   } catch (error) {
