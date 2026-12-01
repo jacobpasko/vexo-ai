@@ -52,7 +52,7 @@ connectButton.addEventListener("click", function() {
   geminiKey = key;
   apiKeyInput.value = "";
 
-  addMessage("VEXO is connected to Gemini! Ask me anything.", "assistant");
+  addMessage("VEXO is connected! Ask me anything.", "assistant");
 });
 
 clearChatButton.addEventListener("click", resetChat);
@@ -61,6 +61,7 @@ chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const message = userInput.value.trim();
+
   if (!message) return;
 
   if (!geminiKey) {
