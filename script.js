@@ -76,6 +76,10 @@ function saveCurrentChat() {
   if (chat) {
     chat.messages = [...conversation];
     saveChats();
+    if (geminiKey) {
+  apiKeyInput.style.display = "none";
+  connectButton.style.display = "none";
+}
     renderHistory();
   }
 }
