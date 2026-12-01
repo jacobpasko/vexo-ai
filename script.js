@@ -44,8 +44,9 @@ function updateChatHistory(title) {
   item.type = "button";
   item.className = "history-item";
   item.textContent = title;
+
   item.addEventListener("click", function() {
-    addMessage("Previous chat history is not saved yet.", "assistant");
+    addMessage("Conversation history will be available soon.", "assistant");
   });
 
   if (chatHistory.querySelector("p")) {
@@ -54,8 +55,6 @@ function updateChatHistory(title) {
 
   chatHistory.prepend(item);
 }
-
-connectButton.addEventListener("click", function() {
   const key = apiKeyInput.value.trim();
 
   if (!key) {
