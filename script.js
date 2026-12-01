@@ -151,3 +151,14 @@ chatForm.addEventListener("submit", async function(event) {
   sendButton.disabled = false;
   sendButton.textContent = "Send";
 });
+newChatButton.onclick = function() {
+  conversation = [];
+  chatMessages.innerHTML = "";
+
+  addMessage(
+    "Hey! I'm VEXO. What would you like to talk about?",
+    "assistant"
+  );
+
+  userInput.focus();
+};
