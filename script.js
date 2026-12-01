@@ -200,17 +200,12 @@ chatForm.addEventListener("submit", async function(event) {
     conversation.pop();
     addMessage("Sorry, something went wrong: " + error.message, "assistant");
   }
-
   sendButton.disabled = false;
   sendButton.textContent = "Send";
 });
 
 if (geminiKey) {
   apiKeyInput.style.display = "none";
-  connectButton.style.display = "none";
-}
-
-renderHistory();
   connectButton.style.display = "none";
 }
 
