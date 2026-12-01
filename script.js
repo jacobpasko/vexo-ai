@@ -1,4 +1,3 @@
-
 let geminiKey = "";
 let conversation = [];
 
