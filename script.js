@@ -211,3 +211,7 @@ if (geminiKey) {
 }
 
 renderHistory();
+  connectButton.style.display = "none";
+}
+
+renderHistory();
