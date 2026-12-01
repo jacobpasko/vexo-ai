@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VEXO - Your AI</title>
+  <title>VEXO - Your AI. Your World.</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,16 +20,6 @@
         <p>Your world. Your questions. One AI.</p>
       </div>
 
-      <div id="chatMessages" class="chat-messages">
-        <button type="button" id="clearChat">Clear Chat</button>
-        <div class="message assistant">
-          <div class="avatar">V</div>
-          <div class="bubble">
-            Hey! I'm VEXO. What would you like to talk about?
-          </div>
-        </div>
-      </div>
-
       <div class="api-setup">
         <input
           type="password"
@@ -38,6 +28,19 @@
           autocomplete="off"
         >
         <button type="button" id="saveApiKey">Connect AI</button>
+      </div>
+
+      <div class="chat-toolbar">
+        <button type="button" id="clearChat">Clear Chat</button>
+      </div>
+
+      <div id="chatMessages" class="chat-messages">
+        <div class="message assistant">
+          <div class="avatar">V</div>
+          <div class="bubble">
+            Hey! I'm VEXO. What would you like to talk about?
+          </div>
+        </div>
       </div>
 
       <form id="chatForm" class="chat-form">
