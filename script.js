@@ -1,66 +1,131 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VEXO - Your AI. Your World.</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="app">
+let geminiKey = "";
+let conversation = [];
 
-    <header class="header">
-      <div class="logo">VEXO<span>.</span></div>
-      <div class="tagline">YOUR AI. YOUR WORLD.</div>
-    </header>
+const chatForm = document.getElementById("chatForm");
+const userInput = document.getElementById("userInput");
+const chatMessages = document.getElementById("chatMessages");
+const sendButton = document.getElementById("sendButton");
 
-    <main class="chat-container">
+const apiKeyInput = document.getElementById("apiKey");
+const connectButton = document.getElementById("saveApiKey");
+const clearChatButton = document.getElementById("clearChat");
 
-      <div class="welcome">
-        <h1>Welcome to VEXO</h1>
-        <p>Your world. Your questions. One AI.</p>
-      </div>
+function addMessage(text, sender) {
+  const message = document.createElement("div");
+  message.className = `message ${sender}`;
 
-      <div id="chatMessages" class="chat-messages">
-        <div class="message assistant">
-          <div class="avatar">V</div>
-          <div class="bubble">
-            Hey! I'm VEXO. What would you like to talk about?
-          </div>
-        </div>
-      </div>
+  if (sender === "assistant") {
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = "V";
+    message.appendChild(avatar);
+  }
 
-      <button type="button" id="clearChat">Clear Chat</button>
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
 
-      <div class="api-setup">
-        <input
-          type="password"
-          id="apiKey"
-          placeholder="Enter your Gemini API key"
-          autocomplete="off"
-        >
-        <button type="button" id="saveApiKey">Connect AI</button>
-      </div>
+  message.appendChild(bubble);
+  chatMessages.appendChild(message);
+  message.scrollIntoView({ behavior: "smooth", block: "end" });
+}
 
-      <form id="chatForm" class="chat-form">
-        <input
-          type="text"
-          id="userInput"
-          placeholder="Message VEXO..."
-          autocomplete="off"
-          required
-        >
-        <button type="submit" id="sendButton">Send</button>
-      </form>
+function resetChat() {
+  conversation = [];
+  chatMessages.innerHTML = "";
 
-      <p class="disclaimer">
-        VEXO is an AI assistant. Always verify important information.
-      </p>
+  addMessage(
+    "Hey! I'm VEXO. What would you like to talk about?",
+    "assistant"
+  );
+}
 
-    </main>
-  </div>
+connectButton.addEventListener("click", function() {
+  const key = apiKeyInput.value.trim();
 
-  <script src="script.js"></script>
-</body>
-</html>
+  if (!key) {
+    addMessage("Please enter your Gemini API key first.", "assistant");
+    return;
+  }
+
+  geminiKey = key;
+  apiKeyInput.value = "";
+
+  addMessage("VEXO is connected to Gemini! Ask me anything.", "assistant");
+});
+
+clearChatButton.addEventListener("click", resetChat);
+
+chatForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = userInput.value.trim();
+  if (!message) return;
+
+  if (!geminiKey) {
+    addMessage("Please connect your Gemini API key first.", "assistant");
+    return;
+  }
+
+  addMessage(message, "user");
+
+  conversation.push({
+    role: "user",
+    parts: [{ text: message }]
+  });
+
+  userInput.value = "";
+  sendButton.disabled = true;
+  sendButton.textContent = "Thinking...";
+
+  try {
+    const response = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": geminiKey
+        },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{
+              text: "You are VEXO, a helpful, intelligent, friendly AI assistant. Your slogan is Your AI. Your World."
+            }]
+          },
+          contents: conversation
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || "Gemini request failed.");
+    }
+
+    const answer = data.candidates?.[0]?.content?.parts
+      ?.map(part => part.text || "")
+      .join("")
+      .trim();
+
+    if (!answer) {
+      throw new Error("Gemini returned an empty response.");
+    }
+
+    conversation.push({
+      role: "model",
+      parts: [{ text: answer }]
+    });
+
+    addMessage(answer, "assistant");
+
+  } catch (error) {
+    conversation.pop();
+    addMessage("Sorry, something went wrong: " + error.message, "assistant");
+  }
+
+  sendButton.disabled = false;
+  sendButton.textContent = "Send";
+});
