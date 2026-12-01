@@ -1,6 +1,8 @@
+
 let geminiKey = "";
 let conversation = [];
 let savedChats = JSON.parse(localStorage.getItem("vexoChats") || "[]");
+let currentChatId = null;
 
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
@@ -33,8 +35,72 @@ function addMessage(text, sender) {
   message.scrollIntoView({ behavior: "smooth", block: "end" });
 }
 
+function saveChats() {
+  localStorage.setItem("vexoChats", JSON.stringify(savedChats));
+}
+
+function renderHistory() {
+  chatHistory.innerHTML = "";
+
+  if (savedChats.length === 0) {
+    chatHistory.innerHTML = "<p>Your conversations will appear here.</p>";
+    return;
+  }
+
+  savedChats.forEach(chat => {
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "history-item";
+    item.textContent = chat.title;
+
+    item.addEventListener("click", () => loadChat(chat.id));
+    chatHistory.appendChild(item);
+  });
+}
+
+function saveCurrentChat() {
+  if (conversation.length === 0) return;
+
+  if (!currentChatId) {
+    currentChatId = Date.now().toString();
+
+    savedChats.unshift({
+      id: currentChatId,
+      title: conversation[0].parts[0].text.slice(0, 28),
+      messages: []
+    });
+  }
+
+  const chat = savedChats.find(item => item.id === currentChatId);
+
+  if (chat) {
+    chat.messages = [...conversation];
+    saveChats();
+    renderHistory();
+  }
+}
+
+function loadChat(id) {
+  const chat = savedChats.find(item => item.id === id);
+  if (!chat) return;
+
+  currentChatId = id;
+  conversation = [...chat.messages];
+  chatMessages.innerHTML = "";
+
+  conversation.forEach(message => {
+    const sender = message.role === "user" ? "user" : "assistant";
+    const text = message.parts.map(part => part.text || "").join("");
+    addMessage(text, sender);
+  });
+
+  userInput.focus();
+}
+
 function resetChat() {
+  saveCurrentChat();
   conversation = [];
+  currentChatId = null;
   chatMessages.innerHTML = "";
 
   addMessage(
@@ -43,24 +109,9 @@ function resetChat() {
   );
 
   userInput.focus();
-
 }
-function updateChatHistory(title) {
-  const item = document.createElement("button");
-  item.type = "button";
-  item.className = "history-item";
-  item.textContent = title;
 
-  item.addEventListener("click", function() {
-    addMessage("Conversation history will be available soon.", "assistant");
-  });
-
-  if (chatHistory.querySelector("p")) {
-    chatHistory.innerHTML = "";
-  }
-
-  chatHistory.prepend(item);
-}
+connectButton.addEventListener("click", function() {
   const key = apiKeyInput.value.trim();
 
   if (!key) {
@@ -70,30 +121,22 @@ function updateChatHistory(title) {
 
   geminiKey = key;
   apiKeyInput.value = "";
+
   addMessage("VEXO is connected! Ask me anything.", "assistant");
 });
 
+newChatButton.addEventListener("click", resetChat);
 clearChatButton.addEventListener("click", resetChat);
-newChatButton.addEventListener("click", function() {
-  resetChat();
-  userInput.focus();
-});
 
 chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const message = userInput.value.trim();
   if (!message) return;
-if (conversation.length === 0) {
-  updateChatHistory(message.slice(0, 28));
-}
+
   if (!geminiKey) {
     addMessage("Please connect your Gemini API key first.", "assistant");
     return;
-  }
-
-  if (conversation.length === 0) {
-    updateChatHistory(message.slice(0, 28));
   }
 
   addMessage(message, "user");
@@ -146,12 +189,8 @@ if (conversation.length === 0) {
       role: "model",
       parts: [{ text: answer }]
     });
-savedChats.push({
-  title: conversation[0].parts[0].text.slice(0, 28),
-  messages: [...conversation]
-});
 
-localStorage.setItem("vexoChats", JSON.stringify(savedChats));
+    saveCurrentChat();
     addMessage(answer, "assistant");
 
   } catch (error) {
@@ -162,14 +201,5 @@ localStorage.setItem("vexoChats", JSON.stringify(savedChats));
   sendButton.disabled = false;
   sendButton.textContent = "Send";
 });
-newChatButton.onclick = function() {
-  conversation = [];
-  chatMessages.innerHTML = "";
 
-  addMessage(
-    "Hey! I'm VEXO. What would you like to talk about?",
-    "assistant"
-  );
-
-  userInput.focus();
-};
+renderHistory();
