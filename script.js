@@ -1,5 +1,5 @@
 
-let geminiKey = "";
+let geminiKey = localStorage.getItem("vexoGeminiKey") || "";
 let conversation = [];
 let savedChats = JSON.parse(localStorage.getItem("vexoChats") || "[]");
 let currentChatId = null;
