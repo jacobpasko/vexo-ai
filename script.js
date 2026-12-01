@@ -70,7 +70,10 @@ connectButton.addEventListener("click", function() {
 });
 
 clearChatButton.addEventListener("click", resetChat);
-newChatButton.addEventListener("click", resetChat);
+newChatButton.addEventListener("click", function() {
+  resetChat();
+  userInput.focus();
+});
 
 chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
