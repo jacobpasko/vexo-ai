@@ -110,23 +110,6 @@ function resetChat() {
   userInput.focus();
 }
 
-connectButton.addEventListener("click", function() {
-  const key = apiKeyInput.value.trim();
-
-  if (!key) {
-    addMessage("Please enter your Gemini API key first.", "assistant");
-    return;
-  }
-
-  geminiKey = key;
-  localStorage.setItem("vexoGeminiKey", key);
-  apiKeyInput.value = "";
-
-  apiKeyInput.style.display = "none";
-  connectButton.style.display = "none";
-
-  addMessage("VEXO is connected! Ask me anything.", "assistant");
-});
 
 newChatButton.addEventListener("click", resetChat);
 clearChatButton.addEventListener("click", resetChat);
