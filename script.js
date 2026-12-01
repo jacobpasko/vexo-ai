@@ -1,5 +1,7 @@
+
 let geminiKey = "";
 let conversation = [];
+let savedChats = [];
 
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
@@ -9,6 +11,8 @@ const sendButton = document.getElementById("sendButton");
 const apiKeyInput = document.getElementById("apiKey");
 const connectButton = document.getElementById("saveApiKey");
 const clearChatButton = document.getElementById("clearChat");
+const newChatButton = document.getElementById("newChatButton");
+const chatHistory = document.getElementById("chatHistory");
 
 function addMessage(text, sender) {
   const message = document.createElement("div");
@@ -33,11 +37,23 @@ function addMessage(text, sender) {
 function resetChat() {
   conversation = [];
   chatMessages.innerHTML = "";
+  addMessage("Hey! I'm VEXO. What would you like to talk about?", "assistant");
+}
 
-  addMessage(
-    "Hey! I'm VEXO. What would you like to talk about?",
-    "assistant"
-  );
+function updateChatHistory(title) {
+  const item = document.createElement("button");
+  item.type = "button";
+  item.className = "history-item";
+  item.textContent = title;
+  item.addEventListener("click", function() {
+    addMessage("Previous chat history is not saved yet.", "assistant");
+  });
+
+  if (chatHistory.querySelector("p")) {
+    chatHistory.innerHTML = "";
+  }
+
+  chatHistory.prepend(item);
 }
 
 connectButton.addEventListener("click", function() {
@@ -50,22 +66,25 @@ connectButton.addEventListener("click", function() {
 
   geminiKey = key;
   apiKeyInput.value = "";
-
   addMessage("VEXO is connected! Ask me anything.", "assistant");
 });
 
 clearChatButton.addEventListener("click", resetChat);
+newChatButton.addEventListener("click", resetChat);
 
 chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
   const message = userInput.value.trim();
-
   if (!message) return;
 
   if (!geminiKey) {
     addMessage("Please connect your Gemini API key first.", "assistant");
     return;
+  }
+
+  if (conversation.length === 0) {
+    updateChatHistory(message.slice(0, 28));
   }
 
   addMessage(message, "user");
