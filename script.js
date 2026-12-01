@@ -1,4 +1,3 @@
-
 let geminiKey = localStorage.getItem("vexoGeminiKey") || "";
 let conversation = [];
 let savedChats = JSON.parse(localStorage.getItem("vexoChats") || "[]");
@@ -208,3 +207,8 @@ chatForm.addEventListener("submit", async function(event) {
 });
 
 renderHistory();
+
+if (geminiKey) {
+  apiKeyInput.style.display = "none";
+  connectButton.style.display = "none";
+}
