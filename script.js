@@ -43,8 +43,8 @@ function resetChat() {
   );
 
   userInput.focus();
-}
 
+}
 function updateChatHistory(title) {
   const item = document.createElement("button");
   item.type = "button";
