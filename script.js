@@ -36,7 +36,14 @@ function addMessage(text, sender) {
 function resetChat() {
   conversation = [];
   chatMessages.innerHTML = "";
-  addMessage("Hey! I'm VEXO. What would you like to talk about?", "assistant");
+
+  addMessage(
+    "Hey! I'm VEXO. What would you like to talk about?",
+    "assistant"
+  );
+
+  userInput.focus();
+}
 }
 
 function updateChatHistory(title) {
