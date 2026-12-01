@@ -1,7 +1,6 @@
-
 let geminiKey = "";
 let conversation = [];
-let savedChats = [];
+let savedChats = JSON.parse(localStorage.getItem("vexoChats") || "[]");
 
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
