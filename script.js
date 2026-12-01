@@ -85,7 +85,9 @@ chatForm.addEventListener("submit", async function(event) {
 
   const message = userInput.value.trim();
   if (!message) return;
-
+if (conversation.length === 0) {
+  updateChatHistory(message.slice(0, 28));
+}
   if (!geminiKey) {
     addMessage("Please connect your Gemini API key first.", "assistant");
     return;
